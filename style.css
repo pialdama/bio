@@ -1,0 +1,70 @@
+:root {
+  --bg: #ffffff;
+  --text: #1f2933;
+  --muted: #5b6770;
+  --accent: #1a4d8f;
+  --line: #e3e7eb;
+  --max: 760px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181c;
+    --text: #e6e9ec;
+    --muted: #9aa5ae;
+    --accent: #7fb0f0;
+    --line: #2a3138;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.site {
+  border-bottom: 1px solid var(--line);
+}
+header.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+header.site .name { font-weight: 700; font-size: 1.15rem; color: var(--text); }
+header.site nav a { margin-left: 20px; color: var(--muted); }
+header.site nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+
+main { max-width: var(--max); margin: 0 auto; padding: 32px 20px 56px; }
+
+.intro { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.intro img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
+.intro p { flex: 1; min-width: 240px; margin: 0; font-size: 1.1rem; }
+
+h1 { font-size: 1.8rem; margin: 0 0 16px; }
+h2 { font-size: 1.4rem; margin: 40px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 28px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+
+ul.pubs { list-style: none; margin: 0; padding: 0; }
+ul.pubs li { margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--line); }
+ul.pubs .meta { color: var(--muted); font-size: .93rem; }
+
+dl.timeline { margin: 0; display: grid; grid-template-columns: 9.5em 1fr; gap: 10px 16px; }
+dl.timeline dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+dl.timeline dd { margin: 0; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .93rem; }
+footer .inner { max-width: var(--max); margin: 0 auto; padding: 20px; }
+
+@media (max-width: 520px) {
+  dl.timeline { grid-template-columns: 1fr; gap: 0; }
+  dl.timeline dt { margin-top: 12px; font-weight: 600; }
+}
