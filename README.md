@@ -1,3 +1,1 @@
-# Pierre Aldama – personal website
-
 
